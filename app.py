@@ -1,5 +1,6 @@
 import streamlit as st
 import pickle
+import numpy as np
 import pandas as pd
 import requests
 from requests.adapters import HTTPAdapter
@@ -22,8 +23,7 @@ session.mount("https://", HTTPAdapter(max_retries=retries))
 def load_data():
     with open("movies.pkl", "rb") as f:
         movies_df = pd.DataFrame(pickle.load(f))
-    with open("similarity.pkl.gz", "rb") as f:
-        similarity_matrix = pickle.load(f)
+    similarity_matrix = np.load("similarity.npz")["sim"]
     return movies_df, similarity_matrix
 
 
