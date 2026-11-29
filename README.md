@@ -64,11 +64,6 @@ The system:
 
 ## 📸 Demo
 
-<!-- Add a screenshot or GIF of the app here, e.g. assets/demo.gif -->
-<div align="center">
-  <img src="assets/demo.png" alt="Movie Recommender demo" width="850"/>
-</div>
-
 **Example:** selecting **Avatar** returns:
 
 > Aliens vs Predator: Requiem · Aliens · Falcon Rising · Independence Day · Titan A.E.
