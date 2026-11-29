@@ -1,0 +1,23 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# PyCharm / IDE settings
+.idea/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Streamlit local secrets & environment variables
+.streamlit/secrets.toml
+.env
+
+# Jupyter Notebook checkpoints (if you have .ipynb files)
+.ipynb_checkpoints/
+
+# OS-generated files
+Thumbs.db
+.DS_Store
