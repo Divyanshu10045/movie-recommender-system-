@@ -15,12 +15,17 @@ TMDB_MOVIE_URL = "https://api.themoviedb.org/3/movie/{movie_id}"
 TMDB_IMAGE_URL = "https://image.tmdb.org/t/p/w500{poster_path}"
 
 
+# Temporary fallback so the deployed app works without secrets configured.
+# TODO: rotate this key and remove it once TMDB_API_KEY is set in Streamlit secrets.
+FALLBACK_TMDB_API_KEY = "bfd613d24cd98cfd89097e2418265e17"
+
+
 def get_api_key():
-    """Read the TMDB API key from Streamlit secrets, falling back to an env var."""
+    """Read the TMDB API key from Streamlit secrets, then env var, then fallback."""
     try:
         return st.secrets["TMDB_API_KEY"]
     except (KeyError, FileNotFoundError):
-        return os.environ.get("TMDB_API_KEY")
+        return os.environ.get("TMDB_API_KEY") or FALLBACK_TMDB_API_KEY
 
 
 API_KEY = get_api_key()
