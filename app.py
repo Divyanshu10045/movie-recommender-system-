@@ -29,7 +29,7 @@ def load_data():
 
 @st.cache_data(show_spinner=False)
 def fetch_poster(movie_id):
-    url = f"https://api.themoviedb.org/3/movie/{movie_id}?api_key={API_KEY}&language=en-US"
+    url = f"https://api.themoviedb.org/3/movie/{movie_id}?api_key=bfd613d24cd98cfd89097e2418265e17&language=en-US"
     headers = {"User-Agent": "Mozilla/5.0"}
     try:
         response = session.get(url, headers=headers, timeout=5)
