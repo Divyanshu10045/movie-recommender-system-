@@ -83,20 +83,6 @@ and **The Dark Knight Rises** returns:
 
 The recommender uses **content-based filtering**. Each movie becomes a "tag soup" of its most descriptive attributes, the tags are vectorised, and movies with the closest vectors count as most similar.
 
-```mermaid
-flowchart LR
-    A[tmdb_5000_movies.csv] --> C[Merge on title]
-    B[tmdb_5000_credits.csv] --> C
-    C --> D[Extract features<br/>overview · genres · keywords · top-3 cast · director]
-    D --> E[Clean and combine<br/>remove spaces · lowercase → tags]
-    E --> S[Porter stemming]
-    S --> F[CountVectorizer<br/>5,000 features, English stop-words removed]
-    F --> G[Cosine similarity<br/>4806 × 4806 matrix]
-    G --> H[(movies.pkl<br/>similarity.npz)]
-    H --> I[Streamlit app]
-    J[TMDB API] -->|posters| I
-```
-
 ### 1. Data collection
 Two Kaggle CSVs, `tmdb_5000_movies.csv` and `tmdb_5000_credits.csv`, are merged on `title`. Only the useful columns are kept: `movie_id`, `title`, `overview`, `genres`, `keywords`, `cast` and `crew`. Rows with missing values are dropped and the index is reset, so each movie's row number matches its row in the similarity matrix.
 
